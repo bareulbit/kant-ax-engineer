@@ -1,67 +1,39 @@
 # [초보 코딩연습 #02] 파이썬 쇼핑몰 주문 처리기 — 문제 (TODO 1~7)
 # 블로그: https://bareulbit.tistory.com/11
 
-# [초보 코딩연습 #02] 쇼핑몰 주문 처리기
-# TODO 1~7을 직접 채워보세요!
-
-# 상품 목록: (상품명, 가격, 재고)
 products = [
-    ("노트북", 1200000, 5),
-    ("마우스", 30000, 20),
-    ("키보드", 80000, 15),
-    ("모니터", 250000, 8),
-    ("헤드셋", 60000, 0),
+    {"id": 1, "name": "키보드", "price": 30000, "stock": 5},
+    {"id": 2, "name": "마우스", "price": 15000, "stock": 10},
+    {"id": 3, "name": "모니터", "price": 200000, "stock": 3},
+    {"id": 4, "name": "노트북", "price": 1200000, "stock": 2},
+    {"id": 5, "name": "헤드셋", "price": 80000, "stock": 0},
 ]
 
-# 주문 목록: (고객명, 상품명, 수량)
 orders = [
-    ("김민수", "노트북", 1),
-    ("이영희", "마우스", 2),
-    ("김민수", "키보드", 1),
-    ("박철수", "모니터", 2),
-    ("이영희", "헤드셋", 1),
-    ("최지우", "마우스", 3),
-    ("박철수", "키보드", 2),
+    {"user": "김민수", "product_id": 1, "qty": 2},
+    {"user": "이영희", "product_id": 2, "qty": 1},
+    {"user": "김민수", "product_id": 3, "qty": 1},
+    {"user": "박철수", "product_id": 4, "qty": 1},
+    {"user": "이영희", "product_id": 5, "qty": 1},
+    {"user": "최지우", "product_id": 2, "qty": 3},
 ]
 
-# TODO 1. 상품명 -> 가격 딕셔너리 만들기
-# price = {}
-# for name, p, stock in products:
-#     price[name] = ???
+# TODO 1. 각 주문의 금액을 계산해 출력하세요
+# (상품 id로 상품을 찾아 가격 × 수량)
 
-# TODO 2. 주문별 금액 계산하기 (가격 x 수량)
-# for customer, item, qty in orders:
-#     amount = ???
-#     print(customer, item, qty, amount)
+# TODO 2. 10만 원 이상 주문은 10% 할인을 적용해
+# 최종 금액을 출력하세요
 
-# TODO 3. 고객별 총 주문 금액 구하기
-# customer_total = {}
-# for customer, item, qty in orders:
-#     amount = price[item] * qty
-#     if customer in customer_total:
-#         customer_total[customer] += ???
-#     else:
-#         customer_total[customer] = ???
-# print(customer_total)
+# TODO 3. 상품별 총 판매 수량을 구하세요
 
-# TODO 4. 10만원 이상 주문한 고객에게 5% 할인 적용하기
-# for customer, total in customer_total.items():
-#     if total >= 100000:
-#         final = ???
-#     else:
-#         final = total
-#     print(customer, total, "->", final)
+# TODO 4. 사용자별 총 구매 금액을 구하세요
+# (할인 적용 후 금액 기준)
 
-# TODO 5. 상품별 판매 수량 집계하기
-# item_count = {}
-# (TODO 3과 같은 방식으로 채워보세요)
+# TODO 5. 가장 많이 팔린 상품을 찾으세요
+# (판매 수량 기준)
 
-# TODO 6. 가장 많이 팔린 상품 찾기
-# best = max(item_count, key=item_count.get)
-# print("베스트셀러:", best, item_count[best], "개")
+# TODO 6. 재고가 부족한 주문을 찾아내세요
+# (주문 수량 > 재고인 경우)
 
-# TODO 7. 재고 부족 상품 확인하기 (재고 0이거나 판매수량 > 재고)
-# stock_dict = {name: stock for name, p, stock in products}
-# for item, count in item_count.items():
-#     if ??? :
-#         print("재고 부족:", item)
+# TODO 7. 처리 가능한 주문만 재고를 차감하고
+# 최종 재고 현황을 출력하세요
