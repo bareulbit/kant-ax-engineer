@@ -1,57 +1,94 @@
 # [초보 코딩연습 #01] 파이썬 카페 키오스크 만들기 — 문제 (TODO 1~8)
 # 블로그: https://bareulbit.tistory.com/10
-# TODO를 직접 채워 완성해 보세요.
+# cafe_kiosk.py — 아래 TODO를 채워 완성하세요.
 
+# 메뉴 데이터: 이름 -> 가격
 menu = {
     "아메리카노": 4500,
     "카페라떼": 5000,
     "카푸치노": 5000,
     "바닐라라떼": 5500,
     "녹차라떼": 5500,
+    "아이스티": 4000,
 }
-stock = {name: 10 for name in menu}
-cart = []
+
+# 재고 데이터: 이름 -> 재고 수량
+stock = {
+    "아메리카노": 10,
+    "카페라떼": 8,
+    "카푸치노": 5,
+    "바닐라라떼": 0,
+    "녹차라떼": 7,
+    "아이스티": 12,
+}
+
+# 오늘의 판매 기록 (영수증 목록)
 sales = []
 
-# TODO 1. 메뉴판 출력하기
-# 번호, 메뉴 이름, 가격을 한 줄씩 출력하세요.
+
 def show_menu():
+    """TODO 1: 메뉴판 출력"""
+    # "=== 메뉴판 ===" 출력 후 각 메뉴를 "아메리카노: 4,500원" 형식으로 출력
+    # 재고가 0인 메뉴는 "바닐라라떼: 5,500원 (품절)" 처럼 표시
     pass
 
-# TODO 2. 주문 담기
-# 메뉴 번호와 수량을 입력받아 cart에 (메뉴, 수량, 단가)로 담으세요.
-def add_order():
+
+def order_total(order):
+    """TODO 2: 주문 금액 계산"""
+    # order는 {메뉴이름: 수량} 딕셔너리. 총금액을 반환하세요.
+    # 예: {"아메리카노": 2, "카페라떼": 1} -> 14000
     pass
 
-# TODO 3. 옵션 추가하기
-# 샷 추가(+500원), 사이즈 업(+1000원) 옵션을 선택할 수 있게 하세요.
-def add_option(item):
+
+def apply_discount(total, is_member):
+    """TODO 3: 할인 적용"""
+    # 회원(is_member=True)이면 10% 할인, 아니면 할인 없음
+    # 총액이 20,000원 이상이면 추가로 5% 할인 (회원 할인과 중복 가능)
+    # 최종 금액을 정수로 반환 (예: 20000, 회원 -> 20000*0.9*0.95 = 17100)
     pass
 
-# TODO 4. 영수증 출력하기
-# 담은 메뉴, 수량, 금액과 합계를 출력하세요.
-def print_receipt():
+
+def check_stock(order):
+    """TODO 4: 재고 확인"""
+    # 주문 수량이 재고보다 많은 메뉴가 있으면 그 메뉴 이름 목록을 반환
+    # 모두 충분하면 빈 리스트 반환
     pass
 
-# TODO 5. 할인 적용하기
-# 일정 금액 이상이면 할인율을 적용하세요.
-def apply_discount(total):
+
+def process_order(order, is_member=False):
+    """TODO 5: 주문 처리"""
+    # 재고 부족 메뉴가 있으면 "재고 부족: 메뉴1, 메뉴2" 출력 후 None 반환
+    # 충분하면 재고 차감, 총액/할인 후 금액 계산
+    # 영수증 딕셔너리 {"order": order, "total": 총액, "final": 최종금액}를
+    # sales에 추가하고 반환
     pass
 
-# TODO 6. 결제하기
-# 결제 금액을 입력받아 거스름돈을 계산하세요.
-def pay(total):
+
+def best_seller():
+    """TODO 6: 오늘 가장 많이 팔린 메뉴"""
+    # sales를 집계해 (메뉴이름, 총수량) 반환, 판매 기록이 없으면 None
     pass
 
-# TODO 7. 재고 관리하기
-# 주문이 확정되면 재고를 차감하고, 재고가 없으면 주문을 막으세요.
-def update_stock():
+
+def daily_revenue():
+    """TODO 7: 오늘 총 매출"""
+    # sales의 final 합계를 반환
     pass
 
-# TODO 8. 매출 통계 출력하기
-# 총 매출, 메뉴별 판매 수량을 출력하세요.
-def show_sales():
+
+def restock(name, qty):
+    """TODO 8: 재고 보충"""
+    # 메뉴에 있는 이름이면 재고를 qty만큼 늘리고 새 재고 반환
+    # 없는 메뉴면 "없는 메뉴입니다" 출력 후 None 반환
     pass
+
 
 if __name__ == "__main__":
+    show_menu()
+    print(process_order({"아메리카노": 2, "카페라떼": 1}, is_member=True))
+    print(process_order({"바닐라라떼": 1}))
+    print(process_order({"녹차라떼": 4, "아이스티": 2}))
+    print("베스트셀러:", best_seller())
+    print("오늘 매출:", daily_revenue(), "원")
+    print(restock("바닐라라떼", 5))
     show_menu()
