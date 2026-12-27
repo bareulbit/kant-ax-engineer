@@ -15,10 +15,10 @@ KANT AX Engineer 5기 Python, Git, AI 엔지니어링 학습 기록
 | 03 | 파이썬 별 찍기 6종 — 문제 (TODO 1~6) | [03_star_patterns.py](03_star_patterns.py) | https://bareulbit.tistory.com/15 |
 
 ### 01. 카페 키오스크
-메뉴판 출력, 주문 담기, 옵션(샷 추가·사이즈 업), 영수증, 할인, 결제, 재고, 매출 통계까지 TODO 1~8로 구성했습니다. 블로그: https://bareulbit.tistory.com/10
+메뉴판 출력, 장바구니 담기, 합계, 결제(2만 원 이상 10% 할인), 매출, 메인 반복문, 잘못된 입력 처리, 옵션(샷 추가·사이즈 업)까지 TODO 1~8로 구성했습니다. 블로그: https://bareulbit.tistory.com/10
 
 ### 02. 쇼핑몰 주문 처리기
-상품 목록·장바구니, 수량 변경·삭제, 쿠폰 할인, 배송비, 재고 차감, 주문 확정, 매출 통계까지 TODO 1~7로 구성했습니다. 블로그: https://bareulbit.tistory.com/11
+주문 금액 계산, 10만 원 이상 10% 할인, 상품별 판매 수량, 사용자별 구매 금액, 베스트셀러, 재고 부족 확인, 재고 차감까지 TODO 1~7로 구성했습니다. 블로그: https://bareulbit.tistory.com/11
 
 ### 03. 별 찍기 6종
-직각삼각형, 역삼각형, 피라미드, 역피라미드, 다이아몬드, 모래시계 TODO 1~6으로 구성했습니다. 블로그: https://bareulbit.tistory.com/15
+왼쪽 삼각형, 오른쪽 삼각형, 피라미드, 다이아몬드, 모래시계, 큰 삼각형(트라이포스) TODO 1~6으로 구성했습니다. 블로그: https://bareulbit.tistory.com/15
